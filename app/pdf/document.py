@@ -65,7 +65,8 @@ class ResumeDocument(BaseDocTemplate):
 
         self.addPageTemplates([template])
 
-    def self_resume_name(self, name: str) -> None:
+    def set_resume_name(self, name: str) -> None:
+        """Set the resume owner's name for page headers."""
         self.resume_name = name.strip()
 
     def _draw_page(self, canvas, document) -> None:
@@ -76,7 +77,7 @@ class ResumeDocument(BaseDocTemplate):
 
         # Header
         if document.page > 1 and self.resume_name:
-            canvas.setfont(FONT_NAME_BOLD, 8)
+            canvas.setFont(FONT_NAME_BOLD, 8)
             canvas.setFillColor(PRIMARY_COLOR)
 
             canvas.drawString(

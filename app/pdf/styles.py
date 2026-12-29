@@ -50,14 +50,26 @@ _styles = getSampleStyleSheet()
 
 def create_style(
     name: str,
-    parent: str = "Normal",
+    font_name: str = FONT_NAME,
+    font_size: int = 9,
+    leading: int = 13,
+    text_color=TEXT_COLOR,
     **kwargs,
 ) -> ParagraphStyle:
+    """Create a reusable Reportlab paragraph style."""
+
+    style_config = {
+        "fontName": font_name,
+        "fontSize": font_size,
+        "leading": leading,
+        "textColor": text_color,
+    }
+
+    # Allow additional properties to override defaults safely.
+    style_config.update(kwargs)
+
     return ParagraphStyle(
         name=name,
-        parent=_styles[parent],
-        fontName=FONT_NAME,
-        textColor=TEXT_COLOR,
         **kwargs,
     )
 

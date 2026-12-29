@@ -12,10 +12,10 @@ from app.models.common import (
 class SocialLinks(BaseResumeModel):
     linkedin: ProfileLink | None = None
     github: ProfileLink | None = None
-    stack_overflow: ProfileLink | None = None
+    stackoverflow: ProfileLink | None = None
     medium: ProfileLink | None = None
-    dev: ProfileLink | None = None
-    hugging_face: ProfileLink | None = None
+    dev_to: ProfileLink | None = None
+    huggingface: ProfileLink | None = None
     kaggle: ProfileLink | None = None
     credly: ProfileLink | None = None
 

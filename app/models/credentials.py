@@ -33,7 +33,7 @@ class Credential(BaseResumeModel):
 
 
 class CertificationDates(BaseResumeModel):
-    issues: str | None = None
+    issued: str | None = None
     expires: str | None = None
 
 
